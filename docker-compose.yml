@@ -30,8 +30,8 @@ services:
       BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
     volumes:
       - ${BACKUP_PATH:-./backups}:/backups
-      - ./scripts/backup-postgres.sh:/usr/local/bin/backup-postgres.sh:ro
-    command: ["sh", "/usr/local/bin/backup-postgres.sh"]
+      - ${BACKUP_SCRIPT_PATH:-./scripts/backup-postgres.sh}:/usr/local/bin/backup-postgres.sh:ro
+    command: ["sh", "-c", "tr -d '\\r' < /usr/local/bin/backup-postgres.sh | sh"]
     depends_on:
       db:
         condition: service_healthy
